@@ -1,0 +1,340 @@
+/* ============================================
+   TOKENS
+   ============================================ */
+:root {
+  --ink:        #1a1d1b;
+  --paper:      #f4f2ec;
+  --paper-alt:  #ece8de;
+  --moss:       #45533f;
+  --moss-dark:  #2e3829;
+  --rust:       #b5562f;
+  --line:       #d8d3c4;
+  --muted:      #6f6b5e;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body:    "Inter", sans-serif;
+  --font-mono:    "JetBrains Mono", monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  background: var(--paper-alt);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ============================================
+   PAGE FRAME
+   ============================================ */
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  background: var(--paper);
+  padding: 56px 64px 40px;
+  min-height: 100vh;
+}
+
+@media (max-width: 700px) {
+  .page { padding: 36px 22px 28px; }
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.header {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 40px;
+  align-items: end;
+}
+
+@media (max-width: 700px) {
+  .header { grid-template-columns: 1fr; gap: 24px; }
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--rust);
+  margin-bottom: 14px;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(40px, 6vw, 60px);
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+  color: var(--moss-dark);
+}
+
+.title {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
+.title .dim { color: var(--rust); }
+
+.summary {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin-bottom: 20px;
+  max-width: 46ch;
+}
+
+.contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.contact-list li {
+  display: flex;
+  gap: 12px;
+  font-size: 13.5px;
+  align-items: baseline;
+}
+
+.contact-list a:hover { color: var(--rust); }
+
+.contact-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--moss);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  width: 30px;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   DIVIDER
+   ============================================ */
+.divider {
+  height: 1px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--ink) 0,
+    var(--ink) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  opacity: 0.35;
+  margin: 36px 0 38px;
+}
+
+/* ============================================
+   GRID LAYOUT
+   ============================================ */
+.grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 56px;
+}
+
+@media (max-width: 700px) {
+  .grid { grid-template-columns: 1fr; gap: 8px; }
+}
+
+.col-main .section:not(:last-child) {
+  margin-bottom: 38px;
+}
+
+.col-side .section:not(:last-child) {
+  margin-bottom: 34px;
+}
+
+/* ============================================
+   SECTION TITLES
+   ============================================ */
+.section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--moss-dark);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-title .idx {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--rust);
+  font-weight: 500;
+}
+
+/* ============================================
+   ENTRIES
+   ============================================ */
+.entry { margin-bottom: 24px; }
+.entry:last-child { margin-bottom: 0; }
+
+.entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.entry-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.entry-org {
+  font-size: 13px;
+  color: var(--moss);
+  margin-top: 2px;
+  font-style: italic;
+}
+
+.entry-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.entry-date {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.entry-loc {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--rust);
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+.entry-desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin-top: 8px;
+  max-width: 60ch;
+}
+
+/* ============================================
+   TAG LISTS (skills / interests)
+   ============================================ */
+.tag-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-list li {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--moss-dark);
+  color: var(--paper);
+  padding: 6px 12px;
+  border-radius: 3px;
+}
+
+.tag-list--outline li {
+  background: transparent;
+  color: var(--moss-dark);
+  border: 1px solid var(--line);
+}
+
+/* ============================================
+   SIGNATURE BLOCK
+   ============================================ */
+.signature-box {
+  border: 1px solid var(--moss-dark);
+  padding: 18px 16px;
+  position: relative;
+}
+
+.signature-box::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 14px;
+  height: 14px;
+  border-top: 2px solid var(--rust);
+  border-left: 2px solid var(--rust);
+}
+
+.signature-box::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 14px;
+  height: 14px;
+  border-bottom: 2px solid var(--rust);
+  border-right: 2px solid var(--rust);
+}
+
+.signature-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--rust);
+  margin-bottom: 8px;
+}
+
+.signature-text {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--moss-dark);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.footer .dim { color: var(--line); }
+
+/* ============================================
+   PRINT
+   ============================================ */
+@media print {
+  body { background: white; }
+  .page {
+    max-width: 100%;
+    padding: 24px 32px;
+    box-shadow: none;
+  }
+  .signature { display: none; }
+}
